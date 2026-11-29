@@ -72,7 +72,9 @@ path and do not silently fall back to `docs/local` when the entry is missing.
 書く瞬間の責務（固有名詞の一般化・fixture は合成データ等）は上記「AI 作業共通ルール」の参照先に従う。このリポジトリ固有の配線は以下:
 
 - scanner: doxguard 0.2.0（手動実行: `npx doxguard scan --staged --block --strict`）と gitleaks。旧 `scripts/secrets-scan.mjs` は撤去済み
-- layer 2: `.githooks/pre-commit`（`git config core.hooksPath .githooks`）/ layer 3: `.github/workflows/secrets-scan.yml`（doxguard strict、`doxguard.ci.json`）・`.github/workflows/gitleaks.yml`
+- layer 2: 作者の手元だけにある、`.git` 内の封印済み hook（監視語などの秘密・個人情報の検査）。`core.hooksPath` は変えない（`.githooks` などへ付け替えると、この検査が外れる）
+- `.githooks/pre-commit` は封印済み hook が無い clone 向けで、CLAUDE.md の構造検査だけを行う（秘密の検査はしない）
+- layer 3: `.github/workflows/secrets-scan.yml`（doxguard strict、`doxguard.ci.json`）・`.github/workflows/gitleaks.yml`
 - CI は監視語リストを持たないため構造パターン（絶対パス・private IP・メール）のみ。監視語は作者のローカル環境で layer 2 が検査する
 
 ## 関連ドキュメント
