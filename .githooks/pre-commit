@@ -1,6 +1,8 @@
 #!/usr/bin/env sh
-# per-commit hooks — non-pnpm path via core.hooksPath
-# 秘密・個人情報の検査は doxguard と gitleaks が担う（CI）。
+# 封印済み hook が無い clone 向けの pre-commit。CLAUDE.md の構造検査だけを行う。
+# 秘密・個人情報の検査は、作者の手元では .git 内の封印済み hook、push 後は CI
+# （doxguard・gitleaks）が担う。封印済み hook がある手元では core.hooksPath を
+# このフォルダへ付け替えない（付け替えると、その検査が外れる）。
 
 # 検査を足すときは必ず `|| exit 1` を付ける。付けずに 2 本目を並べると hook の
 # 終了コードが「最後のコマンドの結果」になり、前段の BLOCKED が握り潰される。
