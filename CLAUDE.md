@@ -47,7 +47,7 @@ fresh public clone でも有効な内容に保つこと。 -->
 
 | ルール | 正本（本文はここ） | 機械検査 |
 |---|---|---|
-| カートに入れて止まる。注文確定・ログイン・便の選択を AI にさせない | `skills/fressay-netsuper-cart/SKILL.md` の「やらないこと」 | なし（実機テストで確かめる） |
+| カートに入れて止まる。注文確定・ログイン・便の選択を AI にさせない | `skills/fressay-netsuper-cart/SKILL.md` の「しないこと」 | なし（実機テストで確かめる） |
 | 迷った品は当て推量で入れず、最後に候補を出す | `skills/fressay-netsuper-cart/SKILL.md` の「品名を商品に決める」 | なし |
 | 公開ファイルに個人情報（住所・氏名・電話・注文番号・担当店）を入れない | 本ファイル「AI 作業共通ルール」 | doxguard strict（CI は構造パターンのみ）+ gitleaks |
 
